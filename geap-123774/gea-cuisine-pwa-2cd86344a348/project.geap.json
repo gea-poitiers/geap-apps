@@ -381,21 +381,6 @@
           "text": "",
           "fieldId": "f_528d50262f5a470494ec",
           "presentation": "paragraph"
-        },
-        {
-          "id": "component_4f3bcfa1e4284fcc8add",
-          "type": "collection",
-          "text": "",
-          "source": "table",
-          "tableId": "t_e70278bdaf8c4b4e87cf",
-          "layout": "cards",
-          "fields": [
-            "f_528d50262f5a470494ec",
-            "f_8b36ed7305924752a2f5",
-            "f_c0ba5947f20e412da53b"
-          ],
-          "titleFieldId": "f_da89de82b7894a5ea9e2",
-          "targetScreenId": "screen_3769a207a3c24b048ad2"
         }
       ],
       "filters": [],
@@ -669,7 +654,7 @@
       "url": ""
     }
   ],
-  "homeScreenId": "screen_abf51b59b59b4e838681",
+  "homeScreenId": "screen_eda0d22b455d46bc85f2",
   "navigation": {
     "items": [
       {
