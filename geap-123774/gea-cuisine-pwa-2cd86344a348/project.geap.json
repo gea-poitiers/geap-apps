@@ -374,7 +374,30 @@
         "f_8fef814b71bf45478d9d",
         "f_82db78c071a0452d9bf8"
       ],
-      "components": [],
+      "components": [
+        {
+          "id": "component_7898d7becdeb4cbeab0d",
+          "type": "text",
+          "text": "",
+          "fieldId": "f_528d50262f5a470494ec",
+          "presentation": "paragraph"
+        },
+        {
+          "id": "component_4f3bcfa1e4284fcc8add",
+          "type": "collection",
+          "text": "",
+          "source": "table",
+          "tableId": "t_e70278bdaf8c4b4e87cf",
+          "layout": "cards",
+          "fields": [
+            "f_528d50262f5a470494ec",
+            "f_8b36ed7305924752a2f5",
+            "f_c0ba5947f20e412da53b"
+          ],
+          "titleFieldId": "f_da89de82b7894a5ea9e2",
+          "targetScreenId": "screen_3769a207a3c24b048ad2"
+        }
+      ],
       "filters": [],
       "sort": {
         "fieldId": "",
@@ -404,6 +427,18 @@
         "imageMode": "auto",
         "subtitleMode": "field",
         "subtitleFieldId": "f_c0ba5947f20e412da53b"
+      },
+      "design": {
+        "order": [
+          "slot:kicker",
+          "slot:title",
+          "slot:summary",
+          "slot:search",
+          "slot:actions",
+          "slot:main",
+          "component:component_7898d7becdeb4cbeab0d",
+          "component:component_4f3bcfa1e4284fcc8add"
+        ]
       }
     },
     {
@@ -417,17 +452,18 @@
       ],
       "components": [
         {
-          "id": "component_116c6464434f443bb112",
-          "type": "bar-chart",
-          "text": "Le nombre de recettes par catégorie",
-          "tableId": "t_2cab6e12c06f457c8701",
-          "axisFieldId": "f_0f7d236201a3424080b2",
-          "valueFieldId": "f_500d3241464c4105bdc2",
-          "orientation": "horizontal",
-          "aggregation": "none",
-          "chartSort": "value-desc",
-          "maxBars": 12,
-          "showValues": false
+          "id": "component_601eb24c3142427eadba",
+          "type": "text",
+          "text": "",
+          "fieldId": "f_0f7d236201a3424080b2",
+          "presentation": "paragraph"
+        },
+        {
+          "id": "component_bbc03526e5314e74a6f9",
+          "type": "text",
+          "text": "",
+          "fieldId": "f_0f7d236201a3424080b2",
+          "presentation": "paragraph"
         }
       ],
       "filters": [],
@@ -439,7 +475,21 @@
       "allowEdit": true,
       "allowDelete": true,
       "itemTarget": "screen_abf51b59b59b4e838681",
-      "itemRelationId": "rel_1596b2687a954a06a001"
+      "itemRelationId": "rel_1596b2687a954a06a001",
+      "design": {
+        "order": [
+          "slot:kicker",
+          "slot:title",
+          "slot:summary",
+          "slot:search",
+          "slot:actions",
+          "slot:main",
+          "component:component_116c6464434f443bb112",
+          "component:component_601eb24c3142427eadba",
+          "component:component_bbc03526e5314e74a6f9",
+          "component:component_67dfc34645044403859b"
+        ]
+      }
     },
     {
       "id": "screen_6c4e6ea430a64675a72d",
@@ -534,6 +584,63 @@
           "slot:record-actions"
         ]
       }
+    },
+    {
+      "id": "screen_eda0d22b455d46bc85f2",
+      "name": "ACCUEIL",
+      "type": "home",
+      "tableId": "",
+      "fields": [],
+      "components": [
+        {
+          "id": "component_813717f2375545499901",
+          "type": "bar-chart",
+          "text": "Les recettes dans l'app",
+          "tableId": "t_2cab6e12c06f457c8701",
+          "axisFieldId": "f_0f7d236201a3424080b2",
+          "valueFieldId": "f_500d3241464c4105bdc2",
+          "orientation": "horizontal",
+          "aggregation": "none",
+          "chartSort": "source",
+          "maxBars": 12,
+          "showValues": true
+        }
+      ],
+      "filters": [],
+      "sort": {
+        "fieldId": "",
+        "direction": "asc"
+      },
+      "allowCreate": true,
+      "allowEdit": true,
+      "allowDelete": true,
+      "design": {
+        "composition": [
+          {
+            "id": "block_2fe7813ac76c4c3daf35",
+            "kind": "hero",
+            "style": "plain",
+            "cols": 1,
+            "text": "Composez vos envies",
+            "title": "GEA Cuisine",
+            "kicker": "Organisez vos recettes",
+            "image": "data:image/webp;base64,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"
+          },
+          {
+            "id": "block_b83d294d5d3248e08847",
+            "kind": "heading",
+            "style": "plain",
+            "cols": 1,
+            "text": "",
+            "title": "Vos recettes :",
+            "kicker": "L'app pour cuisiner sans soucis !"
+          }
+        ],
+        "order": [
+          "block:block_2fe7813ac76c4c3daf35",
+          "block:block_b83d294d5d3248e08847"
+        ]
+      }
     }
   ],
   "actions": [
@@ -581,6 +688,12 @@
         "screenId": "screen_abf51b59b59b4e838681",
         "position": "main",
         "label": "RECETTE",
+        "icon": ""
+      },
+      {
+        "screenId": "screen_eda0d22b455d46bc85f2",
+        "position": "secondary",
+        "label": "ACCUEIL",
         "icon": ""
       },
       {
