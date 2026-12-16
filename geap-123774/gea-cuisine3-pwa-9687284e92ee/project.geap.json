@@ -1,0 +1,956 @@
+{
+  "format": "GEAP",
+  "version": 1,
+  "id": "project_499ec230e5db48fd8d66",
+  "name": "GEA_CUISINE3",
+  "description": "Une application créée avec GEAP.",
+  "theme": {
+    "primary": "#177b69"
+  },
+  "tables": [
+    {
+      "id": "t_abf32d629c8142bbaa0c",
+      "name": "CATEGORIE",
+      "fields": [
+        {
+          "id": "f_f0969da083984a38950c",
+          "name": "Catégorie",
+          "type": "text",
+          "primary": true,
+          "required": true
+        },
+        {
+          "id": "f_bab2b111cc66493194d4",
+          "name": "Image",
+          "type": "image",
+          "required": false,
+          "primary": false
+        },
+        {
+          "id": "f_42f80c2e0f324e358c37",
+          "name": "NbRecettes",
+          "type": "computed",
+          "required": false,
+          "primary": false,
+          "compute": {
+            "kind": "formula",
+            "source": "COALESCE(\n    COUNTROWS(RELATEDTABLE('RECETTE')),\n    0\n)",
+            "ast": {
+              "k": "call",
+              "name": "COALESCE",
+              "args": [
+                {
+                  "k": "call",
+                  "name": "COUNTROWS",
+                  "args": [
+                    {
+                      "k": "call",
+                      "name": "RELATEDTABLE",
+                      "args": [
+                        {
+                          "k": "table",
+                          "pos": 37,
+                          "tableId": "t_c4eb019a5a6b4e4084a7"
+                        }
+                      ],
+                      "pos": 24,
+                      "relationId": "rel_1e94eb61ce0e45ba95e4"
+                    }
+                  ],
+                  "pos": 14
+                },
+                {
+                  "k": "lit",
+                  "v": 0,
+                  "pos": 54
+                }
+              ],
+              "pos": 0
+            }
+          },
+          "resultType": "decimal"
+        }
+      ],
+      "rows": [
+        {
+          "f_f0969da083984a38950c": "Entrées",
+          "f_bab2b111cc66493194d4": "https://api-prod-fam.mangerbouger.fr/storage/recettes/Salade-de-lentilles-aux-oignons-nouveaux.jpg",
+          "f_42f80c2e0f324e358c37": 3
+        },
+        {
+          "f_f0969da083984a38950c": "Plats",
+          "f_bab2b111cc66493194d4": "https://api-prod-fam.mangerbouger.fr/storage/recettes/riz-complet-au-poulet-et-petits-pois.jpg",
+          "f_42f80c2e0f324e358c37": 16
+        },
+        {
+          "f_f0969da083984a38950c": "Desserts",
+          "f_bab2b111cc66493194d4": "https://assets.afcdn.com/recipe/20191208/103925_w1024h768c1cx2961cy1238cxt0cyt0cxb5371cyb3581.jpg",
+          "f_42f80c2e0f324e358c37": 3
+        }
+      ]
+    },
+    {
+      "id": "t_a85f73cc776440b08971",
+      "name": "INGREDIENT",
+      "fields": [
+        {
+          "id": "f_aaf3666a5940470cbccc",
+          "name": "Ingrédient",
+          "type": "text",
+          "primary": true,
+          "required": true
+        },
+        {
+          "id": "f_e195a10c97854975a926",
+          "name": "Image",
+          "type": "image",
+          "required": false,
+          "primary": false
+        }
+      ],
+      "rows": [
+        {
+          "f_aaf3666a5940470cbccc": "Farine",
+          "f_e195a10c97854975a926": "https://www.intercereales.com/sites/default/files/styles/heading/public/2022-07/cereale_farine.png?h=d0e7b1c8&itok=MDP2iG6v"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Oeufs",
+          "f_e195a10c97854975a926": "https://wips.plug.it/cips/buonissimo.org/cms/2013/04/uova.jpg?a=c&h=407&w=713"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Lait",
+          "f_e195a10c97854975a926": "https://www.sweet-family.de/fileadmin/_processed_/7/8/csm_sweet-family-content-milch_511d070a96.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Courge butternut",
+          "f_e195a10c97854975a926": "https://media.riverford.co.uk/images/butternut-squash-1500x1500-e77a5be28bfcd169bcbb9868f44ee26f.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Lentilles corail",
+          "f_e195a10c97854975a926": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/orange_lentils.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Riz",
+          "f_e195a10c97854975a926": "https://back.femininbio.com/attachments/2020/11/20/square/w1000/10980-riz.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Courgette",
+          "f_e195a10c97854975a926": "https://www.vranicorganic.com/uploads/store/products/images/organske-tikvice-u-pakovanju-420g-15c9e0e6f90e28.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Tomates",
+          "f_e195a10c97854975a926": "https://static.wixstatic.com/media/bbdb5a_2c68052dbae143a7a95bfb4b321ab9d2~mv2.jpeg/v1/fit/w_500%2Ch_500%2Cq_90/file.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Pois chiches",
+          "f_e195a10c97854975a926": "https://s3.pub1.infomaniak.cloud/object/v1/AUTH_c42f0b398b014edbad1011f531a5bda8/lekaba-cms-uploads/medium_grains_pois_chiches_4cd3113b0e.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Lentilles blondes",
+          "f_e195a10c97854975a926": "https://static1.chronodrive.com/img/PM/Z/0/62/0Z_392862.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Épinards",
+          "f_e195a10c97854975a926": "https://www.backecke.com/media/ingredients/high/Frische-Spinatbl-atter.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Pâtes",
+          "f_e195a10c97854975a926": "https://d6isf1yxni2j5.cloudfront.net/089d0ba7_3354_4d0f_8634_85ba28bfee81_65e47808b4.jfif"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Thon",
+          "f_e195a10c97854975a926": "https://www.consumer.es/app/uploads/2024/06/elegir-lata-atun.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Haricots rouges",
+          "f_e195a10c97854975a926": "https://www.lesptitscageots.fr/227-large_default/haricots-rouges-bio-vrac.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Carotte",
+          "f_e195a10c97854975a926": "https://static.kuma.tridge.com/2026-03-13/images/product_thumbnails/fresh-carrot.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Petits pois",
+          "f_e195a10c97854975a926": "https://www.schuhbeck.de/cdn/shop/articles/erbsen.jpg?v=1595500053"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Poireaux",
+          "f_e195a10c97854975a926": "https://odprtakuhinja.delo.si/media/images/20231026/1553956.max-1280x1280.format-webp.webp"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Lentilles",
+          "f_e195a10c97854975a926": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/dry_brown_lentils.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Graines germées",
+          "f_e195a10c97854975a926": "https://nutricionappsc-com-assets.s3.amazonaws.com/2024-10/portada-granos-germinados.jpg?VersionId=Czku3kbRZVLjkJM.Rb5NVzB81cmxc1hO"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Oignon",
+          "f_e195a10c97854975a926": "https://static1.chronodrive.com/img/PM/Z/0/88/0Z_459988.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Jambon",
+          "f_e195a10c97854975a926": "https://img.hellofresh.com/hellofresh_s3/image/Ham_slices-4368f867.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Semoule",
+          "f_e195a10c97854975a926": "https://immagini.qualescegliere.it/articoli/2021/07/semola-di-grano-duro-1024x682.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Champignons",
+          "f_e195a10c97854975a926": "https://www.caloriemenu.com/images/en/og/button-mushrooms.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Saucisse",
+          "f_e195a10c97854975a926": "https://images.ollca.com/fit-in/1088x816/ollca/shop/e3539117-e1ad-41f9-bc18-1d5b2c3f2cdf/529d10c9-c9ca-4e71-af53-73526703a5f3/6234aed9-d746-443b-b759-6d2717d87bf1.png"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Chèvre",
+          "f_e195a10c97854975a926": "https://www.coursesu.com/dw/image/v2/BBQX_PRD/on/demandware.static/-/Sites-digitalu-master-catalog/default/dw093a92f7/3700194100155_A_317083700194100155_S01.jpeg?sh=388&sm=fit&sw=388"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Poulet",
+          "f_e195a10c97854975a926": "https://lescolisduboucher.com/img/p/1/3/4/2/1342.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Salade",
+          "f_e195a10c97854975a926": "https://www.calories.fr/images/fr/og/laitue.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Pomme",
+          "f_e195a10c97854975a926": "https://spooncheck.com/images/dishes/photos/apple.png"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Citron",
+          "f_e195a10c97854975a926": "https://www.autempsdesfruits.fr/public/img/big/6minjpg_63d246e34cf44.jpg"
+        },
+        {
+          "f_aaf3666a5940470cbccc": "Sucre",
+          "f_e195a10c97854975a926": "https://audriveenpot.fr/927-large_default/sucre-semoule-n2-500g-.jpg"
+        }
+      ]
+    },
+    {
+      "id": "t_c4eb019a5a6b4e4084a7",
+      "name": "RECETTE",
+      "fields": [
+        {
+          "id": "f_ef7d174a6d7947c796bd",
+          "name": "Recette",
+          "type": "text",
+          "primary": true,
+          "required": true
+        },
+        {
+          "id": "f_211d3705abea411e9012",
+          "name": "Lien",
+          "type": "url",
+          "required": false,
+          "primary": false
+        },
+        {
+          "id": "f_881efd4d74b44a3f975a",
+          "name": "Catégorie",
+          "type": "reference",
+          "required": false,
+          "primary": false,
+          "refTableId": "t_abf32d629c8142bbaa0c"
+        },
+        {
+          "id": "f_5fd9867e69214764b16a",
+          "name": "Ingrédient1",
+          "type": "text",
+          "required": false,
+          "primary": false
+        },
+        {
+          "id": "f_8744852ea5eb4404830d",
+          "name": "Ingrédient2",
+          "type": "text",
+          "required": false,
+          "primary": false
+        },
+        {
+          "id": "f_9e3936d9dca3432e9203",
+          "name": "Ingrédient3",
+          "type": "text",
+          "required": false,
+          "primary": false
+        },
+        {
+          "id": "f_8299c4aa5f684b32993a",
+          "name": "Ingrédient",
+          "type": "array",
+          "required": false,
+          "primary": false,
+          "compute": {
+            "kind": "makeArray",
+            "sources": [
+              "f_5fd9867e69214764b16a",
+              "f_8744852ea5eb4404830d",
+              "f_9e3936d9dca3432e9203"
+            ]
+          }
+        },
+        {
+          "id": "f_0bdcb91083c44f4bb370",
+          "name": "Temps_Préparation",
+          "type": "duration",
+          "required": false,
+          "primary": false,
+          "min": 0
+        },
+        {
+          "id": "f_33d6364033b14d889117",
+          "name": "Temps_Cuisson",
+          "type": "duration",
+          "required": false,
+          "primary": false,
+          "min": 0
+        },
+        {
+          "id": "f_5c9341f4c1f0428b9034",
+          "name": "Temps_Total",
+          "type": "computed",
+          "required": false,
+          "primary": false,
+          "compute": {
+            "kind": "formula",
+            "source": "[Temps_Préparation] + [Temps_Cuisson]",
+            "ast": {
+              "k": "bin",
+              "op": "+",
+              "a": {
+                "k": "col",
+                "pos": 0,
+                "tableId": "t_c4eb019a5a6b4e4084a7",
+                "fieldId": "f_0bdcb91083c44f4bb370"
+              },
+              "b": {
+                "k": "col",
+                "pos": 22,
+                "tableId": "t_c4eb019a5a6b4e4084a7",
+                "fieldId": "f_33d6364033b14d889117"
+              },
+              "pos": 20
+            }
+          },
+          "resultType": "decimal"
+        },
+        {
+          "id": "f_f13c71c1fc1341858483",
+          "name": "Note",
+          "type": "integer",
+          "required": false,
+          "primary": false,
+          "min": 0,
+          "max": 5
+        },
+        {
+          "id": "f_fa7f58b14e9d4b8eb40a",
+          "name": "Image",
+          "type": "image",
+          "required": false,
+          "primary": false
+        }
+      ],
+      "rows": [
+        {
+          "f_ef7d174a6d7947c796bd": "Crêpes",
+          "f_211d3705abea411e9012": "https://www.marmiton.org/recettes/recette_pate-a-crepes_12372.aspx",
+          "f_881efd4d74b44a3f975a": "Desserts",
+          "f_5fd9867e69214764b16a": "Farine",
+          "f_8744852ea5eb4404830d": "Oeufs",
+          "f_9e3936d9dca3432e9203": "Lait",
+          "f_8299c4aa5f684b32993a": [
+            "Farine",
+            "Oeufs",
+            "Lait"
+          ],
+          "f_0bdcb91083c44f4bb370": 10,
+          "f_33d6364033b14d889117": 30,
+          "f_5c9341f4c1f0428b9034": 40,
+          "f_f13c71c1fc1341858483": 5,
+          "f_fa7f58b14e9d4b8eb40a": "https://jernejkitchen.com/sites/default/files/styles/recipe_headerbreakpoints_theme_jernejkitchenr_screen-md-max_2x/public/crepes-07-jernejkitchen.jpg?itok=xSrTyc98"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Dahl de butternut et lentille corail – riz",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/2852-dahl-de-butternut-et-lentille-corail-riz",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Courge butternut",
+          "f_8744852ea5eb4404830d": "Lentilles corail",
+          "f_9e3936d9dca3432e9203": "Riz",
+          "f_8299c4aa5f684b32993a": [
+            "Courge butternut",
+            "Lentilles corail",
+            "Riz"
+          ],
+          "f_0bdcb91083c44f4bb370": 20,
+          "f_33d6364033b14d889117": 25,
+          "f_5c9341f4c1f0428b9034": 45,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://img.hellofresh.com/hellofresh_s3/image/butternut-squash-dal-f846ce15-5f975755.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Tian aux légumes d’été et salade de pois-chiche à la coriandre",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/2857-tian-aux-legumes-dete-et-salade-de-pois-chiche-a-la-coriandre",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Courgette",
+          "f_8744852ea5eb4404830d": "Tomates",
+          "f_9e3936d9dca3432e9203": "Pois chiches",
+          "f_8299c4aa5f684b32993a": [
+            "Courgette",
+            "Tomates",
+            "Pois chiches"
+          ],
+          "f_0bdcb91083c44f4bb370": 25,
+          "f_33d6364033b14d889117": 45,
+          "f_5c9341f4c1f0428b9034": 70,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://lescommis-strapi-media.s3.eu-west-3.amazonaws.com/2083_Vegetarien_Tian_de_Legumes_2_bo_a93de35deb.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Curry de lentilles blondes aux épinards et riz",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/2865-curry-de-lentilles-blondes-aux-epinards-et-riz",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Lentilles blondes",
+          "f_8744852ea5eb4404830d": "Épinards",
+          "f_9e3936d9dca3432e9203": "Riz",
+          "f_8299c4aa5f684b32993a": [
+            "Lentilles blondes",
+            "Épinards",
+            "Riz"
+          ],
+          "f_0bdcb91083c44f4bb370": 10,
+          "f_33d6364033b14d889117": 20,
+          "f_5c9341f4c1f0428b9034": 30,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://www.kuechengoetter.de/uploads/media/630x630/03/122523-spinat-linsen-dal-mit-basmatireis.jpg?v=2-4"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Salade de pâtes au thon et haricots rouges",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/200000132-salade-de-pates-au-thon-et-haricots-rouges",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Pâtes",
+          "f_8744852ea5eb4404830d": "Thon",
+          "f_9e3936d9dca3432e9203": "Haricots rouges",
+          "f_8299c4aa5f684b32993a": [
+            "Pâtes",
+            "Thon",
+            "Haricots rouges"
+          ],
+          "f_0bdcb91083c44f4bb370": 10,
+          "f_33d6364033b14d889117": 15,
+          "f_5c9341f4c1f0428b9034": 25,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://api-prod-fam.mangerbouger.fr/storage/recettes/salade-de-pates-au-thon-et-haricots-rouges.png"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Œuf mollet aux lentilles corail et aux épices",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/200000133-oeuf-mollet-aux-lentilles-corail-et-aux-epices",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Oeufs",
+          "f_8744852ea5eb4404830d": "Lentilles corail",
+          "f_9e3936d9dca3432e9203": "Épinards",
+          "f_8299c4aa5f684b32993a": [
+            "Oeufs",
+            "Lentilles corail",
+            "Épinards"
+          ],
+          "f_0bdcb91083c44f4bb370": 10,
+          "f_33d6364033b14d889117": 20,
+          "f_5c9341f4c1f0428b9034": 30,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://api-prod-fam.mangerbouger.fr/storage/recettes/oeuf-mollet-aux-lentilles-corail-et-aux-epices.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Croquettes de pois chiche au jambon et salade verte",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/200000160-croquettes-de-pois-chiche-au-jambon-et-salade-verte",
+          "f_881efd4d74b44a3f975a": "Entrées",
+          "f_5fd9867e69214764b16a": "Pois chiches",
+          "f_8744852ea5eb4404830d": "Jambon",
+          "f_9e3936d9dca3432e9203": "Salade",
+          "f_8299c4aa5f684b32993a": [
+            "Pois chiches",
+            "Jambon",
+            "Salade"
+          ],
+          "f_0bdcb91083c44f4bb370": 10,
+          "f_33d6364033b14d889117": 20,
+          "f_5c9341f4c1f0428b9034": 30,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://api-prod-fam.mangerbouger.fr/storage/recettes/croquettes-de-pois-chiche-au-jambon-et-salade-verte.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Tomates farcies à la semoule",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/1990-tomates-farcies-a-la-semoule",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Tomates",
+          "f_8744852ea5eb4404830d": "Semoule",
+          "f_9e3936d9dca3432e9203": "Chèvre",
+          "f_8299c4aa5f684b32993a": [
+            "Tomates",
+            "Semoule",
+            "Chèvre"
+          ],
+          "f_0bdcb91083c44f4bb370": 10,
+          "f_33d6364033b14d889117": 25,
+          "f_5c9341f4c1f0428b9034": 35,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://api-prod-fam.mangerbouger.fr/storage/recettes/tomates-farcies-a-la-semoule.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Curry de pois chiches et riz complet",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/2841-curry-de-pois-chiches-et-riz-complet",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Pois chiches",
+          "f_8744852ea5eb4404830d": "Riz",
+          "f_9e3936d9dca3432e9203": "Tomates",
+          "f_8299c4aa5f684b32993a": [
+            "Pois chiches",
+            "Riz",
+            "Tomates"
+          ],
+          "f_0bdcb91083c44f4bb370": 10,
+          "f_33d6364033b14d889117": 30,
+          "f_5c9341f4c1f0428b9034": 40,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://api-prod-fam.mangerbouger.fr/storage/recettes/curry-de-pois-chiches.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Gratin de lentilles",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/792-gratin-de-lentilles",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Lentilles corail",
+          "f_8744852ea5eb4404830d": "Carotte",
+          "f_9e3936d9dca3432e9203": "Oeufs",
+          "f_8299c4aa5f684b32993a": [
+            "Lentilles corail",
+            "Carotte",
+            "Oeufs"
+          ],
+          "f_0bdcb91083c44f4bb370": 15,
+          "f_33d6364033b14d889117": 50,
+          "f_5c9341f4c1f0428b9034": 65,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://api-prod-fam.mangerbouger.fr/storage/recettes/Gratin-de-lentilles.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Spaghettis à la sauce tomate et au thon",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/2607-spaghettis-a-la-sauce-tomate-et-au-thon",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Pâtes",
+          "f_8744852ea5eb4404830d": "Tomates",
+          "f_9e3936d9dca3432e9203": "Thon",
+          "f_8299c4aa5f684b32993a": [
+            "Pâtes",
+            "Tomates",
+            "Thon"
+          ],
+          "f_0bdcb91083c44f4bb370": 10,
+          "f_33d6364033b14d889117": 15,
+          "f_5c9341f4c1f0428b9034": 25,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://api-prod-fam.mangerbouger.fr/storage/recettes/Spaghettis-a-la-sauce-tomate-et-au-thon.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Riz complet au poulet et petits pois",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/1410-riz-complet-au-poulet-et-petits-pois",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Riz",
+          "f_8744852ea5eb4404830d": "Poulet",
+          "f_9e3936d9dca3432e9203": "Petits pois",
+          "f_8299c4aa5f684b32993a": [
+            "Riz",
+            "Poulet",
+            "Petits pois"
+          ],
+          "f_0bdcb91083c44f4bb370": 10,
+          "f_33d6364033b14d889117": 10,
+          "f_5c9341f4c1f0428b9034": 20,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://api-prod-fam.mangerbouger.fr/storage/recettes/riz-complet-au-poulet-et-petits-pois.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Poulet au riz complet et poireaux",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/1276-poulet-au-riz-complet-et-poireaux",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Poulet",
+          "f_8744852ea5eb4404830d": "Riz",
+          "f_9e3936d9dca3432e9203": "Poireaux",
+          "f_8299c4aa5f684b32993a": [
+            "Poulet",
+            "Riz",
+            "Poireaux"
+          ],
+          "f_0bdcb91083c44f4bb370": 15,
+          "f_33d6364033b14d889117": 20,
+          "f_5c9341f4c1f0428b9034": 35,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://api-prod-fam.mangerbouger.fr/storage/recettes/poulet-au-riz-complet-et-poireaux.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Risotto de lentilles",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/200000122-risotto-de-lentilles",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Lentilles",
+          "f_8744852ea5eb4404830d": "Champignons",
+          "f_9e3936d9dca3432e9203": "Saucisse",
+          "f_8299c4aa5f684b32993a": [
+            "Lentilles",
+            "Champignons",
+            "Saucisse"
+          ],
+          "f_0bdcb91083c44f4bb370": 15,
+          "f_33d6364033b14d889117": 20,
+          "f_5c9341f4c1f0428b9034": 35,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://www.julieandrieu.com/media/cache/web_recipe_detail/uploads/2021/Pasta/risotto_lentilles_menthe_web.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Salade de lentilles, carottes, feta et œuf mollet",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/2844-salade-de-lentilles-carotte-feta-et-oeuf-mollet",
+          "f_881efd4d74b44a3f975a": "Entrées",
+          "f_5fd9867e69214764b16a": "Lentilles",
+          "f_8744852ea5eb4404830d": "Carotte",
+          "f_9e3936d9dca3432e9203": "Oeufs",
+          "f_8299c4aa5f684b32993a": [
+            "Lentilles",
+            "Carotte",
+            "Oeufs"
+          ],
+          "f_0bdcb91083c44f4bb370": 15,
+          "f_33d6364033b14d889117": 16,
+          "f_5c9341f4c1f0428b9034": 31,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://lescommis-strapi-media.s3.eu-west-3.amazonaws.com/812_Vegetarien_Salade_carottes_r_f02275afe7.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Salade de lentilles aux oignons nouveaux",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/2750-salade-de-lentilles-aux-oignons-nouveaux",
+          "f_881efd4d74b44a3f975a": "Entrées",
+          "f_5fd9867e69214764b16a": "Lentilles",
+          "f_8744852ea5eb4404830d": "Carotte",
+          "f_9e3936d9dca3432e9203": "Oignon",
+          "f_8299c4aa5f684b32993a": [
+            "Lentilles",
+            "Carotte",
+            "Oignon"
+          ],
+          "f_0bdcb91083c44f4bb370": 15,
+          "f_33d6364033b14d889117": 25,
+          "f_5c9341f4c1f0428b9034": 40,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://api-prod-fam.mangerbouger.fr/storage/recettes/Salade-de-lentilles-aux-oignons-nouveaux.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Riz cantonais végétarien",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/1403-riz-cantonais-vegetarien",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Riz",
+          "f_8744852ea5eb4404830d": "Carotte",
+          "f_9e3936d9dca3432e9203": "Petits pois",
+          "f_8299c4aa5f684b32993a": [
+            "Riz",
+            "Carotte",
+            "Petits pois"
+          ],
+          "f_0bdcb91083c44f4bb370": 10,
+          "f_33d6364033b14d889117": 15,
+          "f_5c9341f4c1f0428b9034": 25,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://api-prod-fam.mangerbouger.fr/storage/recettes/riz-cantonais-vegetarien.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Salade de pâtes complètes et lentilles",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/200000140-salade-de-pates-completes-et-lentilles",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Pâtes",
+          "f_8744852ea5eb4404830d": "Lentilles",
+          "f_9e3936d9dca3432e9203": "Graines germées",
+          "f_8299c4aa5f684b32993a": [
+            "Pâtes",
+            "Lentilles",
+            "Graines germées"
+          ],
+          "f_0bdcb91083c44f4bb370": 5,
+          "f_33d6364033b14d889117": 25,
+          "f_5c9341f4c1f0428b9034": 30,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://images.diabetesopskrifter.dk/recipes/l/a/lavglykaemisk-fuldkornspasta-linser-spinat-oliven/lavglykaemisk-fuldkornspasta-linser-spinat-oliven-large-1792.webp"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Coquillettes aux petits pois et chèvre frais",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/378-coquillettes-aux-petits-pois-et-chevre-frais",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Pâtes",
+          "f_8744852ea5eb4404830d": "Petits pois",
+          "f_9e3936d9dca3432e9203": "Chèvre",
+          "f_8299c4aa5f684b32993a": [
+            "Pâtes",
+            "Petits pois",
+            "Chèvre"
+          ],
+          "f_0bdcb91083c44f4bb370": 5,
+          "f_33d6364033b14d889117": 10,
+          "f_5c9341f4c1f0428b9034": 15,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://recettes.de/images/blogs/sab-n-pepper/coquillettes-creme-de-petits-pois-et-chevre-frais.640x480.jpg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Shakshuka",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/2831-shakshuka",
+          "f_881efd4d74b44a3f975a": "Plats",
+          "f_5fd9867e69214764b16a": "Oeufs",
+          "f_8744852ea5eb4404830d": "Tomates",
+          "f_9e3936d9dca3432e9203": "Oignon",
+          "f_8299c4aa5f684b32993a": [
+            "Oeufs",
+            "Tomates",
+            "Oignon"
+          ],
+          "f_0bdcb91083c44f4bb370": 2,
+          "f_33d6364033b14d889117": 5,
+          "f_5c9341f4c1f0428b9034": 7,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://www.princedebretagne.com/sites/default/files/styles/recipe_1_1/public/2025-04/Shakshuka-tomate-Prince-de-Bretagne.jpg?itok=4XuZynRf"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Compote de pommes",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/347-compote-de-pommes",
+          "f_881efd4d74b44a3f975a": "Desserts",
+          "f_5fd9867e69214764b16a": "Pomme",
+          "f_8744852ea5eb4404830d": "Citron",
+          "f_9e3936d9dca3432e9203": "Sucre",
+          "f_8299c4aa5f684b32993a": [
+            "Pomme",
+            "Citron",
+            "Sucre"
+          ],
+          "f_0bdcb91083c44f4bb370": 10,
+          "f_33d6364033b14d889117": 15,
+          "f_5c9341f4c1f0428b9034": 25,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://static.750g.com/images/1200-675/b5f723d3dd0dce40f1511fb3f60df111/adobestock-61640321.jpeg"
+        },
+        {
+          "f_ef7d174a6d7947c796bd": "Gâteau aux pommes",
+          "f_211d3705abea411e9012": "https://www.mangerbouger.fr/manger-mieux/la-fabrique-a-menus/recettes/741-gateau-aux-pommes",
+          "f_881efd4d74b44a3f975a": "Desserts",
+          "f_5fd9867e69214764b16a": "Pomme",
+          "f_8744852ea5eb4404830d": "Farine",
+          "f_9e3936d9dca3432e9203": "Oeufs",
+          "f_8299c4aa5f684b32993a": [
+            "Pomme",
+            "Farine",
+            "Oeufs"
+          ],
+          "f_0bdcb91083c44f4bb370": 20,
+          "f_33d6364033b14d889117": 30,
+          "f_5c9341f4c1f0428b9034": 50,
+          "f_f13c71c1fc1341858483": null,
+          "f_fa7f58b14e9d4b8eb40a": "https://assets.afcdn.com/recipe/20191208/103925_w1024h768c1cx2961cy1238cxt0cyt0cxb5371cyb3581.jpg"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel_1e94eb61ce0e45ba95e4",
+      "name": "CatégorieRelation",
+      "parentTableId": "t_abf32d629c8142bbaa0c",
+      "childTableId": "t_c4eb019a5a6b4e4084a7",
+      "childFieldId": "f_881efd4d74b44a3f975a"
+    },
+    {
+      "id": "rel_3c5d210476d14622b01e",
+      "kind": "match",
+      "name": "IngrédientRelation",
+      "sourceTableId": "t_a85f73cc776440b08971",
+      "sourceFieldId": "f_aaf3666a5940470cbccc",
+      "targetTableId": "t_c4eb019a5a6b4e4084a7",
+      "targetFieldId": "f_8299c4aa5f684b32993a",
+      "operator": "includes",
+      "multiple": true
+    }
+  ],
+  "screens": [
+    {
+      "id": "screen_938d43b3f1ff49839872",
+      "name": "RECETTES",
+      "type": "list",
+      "tableId": "t_c4eb019a5a6b4e4084a7",
+      "fields": [
+        "f_ef7d174a6d7947c796bd",
+        "f_881efd4d74b44a3f975a",
+        "f_0bdcb91083c44f4bb370",
+        "f_33d6364033b14d889117",
+        "f_5c9341f4c1f0428b9034",
+        "f_f13c71c1fc1341858483",
+        "f_fa7f58b14e9d4b8eb40a"
+      ],
+      "components": [],
+      "filters": [],
+      "sort": {
+        "fieldId": "",
+        "direction": "asc"
+      },
+      "allowCreate": true,
+      "allowEdit": true,
+      "allowDelete": true,
+      "showSearch": true,
+      "itemTarget": "",
+      "itemExternalFieldId": "f_211d3705abea411e9012",
+      "fieldOrder": [
+        "f_ef7d174a6d7947c796bd",
+        "f_211d3705abea411e9012",
+        "f_881efd4d74b44a3f975a",
+        "f_5fd9867e69214764b16a",
+        "f_8744852ea5eb4404830d",
+        "f_9e3936d9dca3432e9203",
+        "f_8299c4aa5f684b32993a",
+        "f_0bdcb91083c44f4bb370",
+        "f_33d6364033b14d889117",
+        "f_5c9341f4c1f0428b9034",
+        "f_f13c71c1fc1341858483",
+        "f_fa7f58b14e9d4b8eb40a"
+      ]
+    },
+    {
+      "id": "screen_ba070bb249a74509944b",
+      "name": "CATEGORIE",
+      "type": "list",
+      "tableId": "t_abf32d629c8142bbaa0c",
+      "fields": [
+        "f_f0969da083984a38950c",
+        "f_bab2b111cc66493194d4",
+        "f_42f80c2e0f324e358c37"
+      ],
+      "components": [],
+      "filters": [],
+      "sort": {
+        "fieldId": "",
+        "direction": "asc"
+      },
+      "allowCreate": true,
+      "allowEdit": true,
+      "allowDelete": true,
+      "itemTarget": "screen_938d43b3f1ff49839872",
+      "itemRelationId": "rel_1e94eb61ce0e45ba95e4"
+    },
+    {
+      "id": "screen_2eee4d0230164def8722",
+      "name": "INGREDIENT",
+      "type": "list",
+      "tableId": "t_a85f73cc776440b08971",
+      "fields": [
+        "f_aaf3666a5940470cbccc",
+        "f_e195a10c97854975a926"
+      ],
+      "components": [],
+      "filters": [],
+      "sort": {
+        "fieldId": "",
+        "direction": "asc"
+      },
+      "allowCreate": true,
+      "allowEdit": true,
+      "allowDelete": true,
+      "itemTarget": "screen_938d43b3f1ff49839872",
+      "itemRelationId": "rel_3c5d210476d14622b01e"
+    },
+    {
+      "id": "screen_2997f028088f45c79782",
+      "name": "ACCUEIL",
+      "type": "home",
+      "tableId": "",
+      "fields": [],
+      "components": [
+        {
+          "id": "component_e12e5466da08496289ee",
+          "type": "bar-chart",
+          "text": "",
+          "tableId": "t_abf32d629c8142bbaa0c",
+          "axisFieldId": "f_f0969da083984a38950c",
+          "valueFieldId": "f_42f80c2e0f324e358c37",
+          "orientation": "horizontal",
+          "aggregation": "none",
+          "chartSort": "source",
+          "maxBars": 12,
+          "showValues": true
+        }
+      ],
+      "filters": [],
+      "sort": {
+        "fieldId": "",
+        "direction": "asc"
+      },
+      "allowCreate": true,
+      "allowEdit": true,
+      "allowDelete": true,
+      "design": {
+        "composition": [
+          {
+            "id": "block_3a72e22d3e5f47db91e0",
+            "kind": "hero",
+            "style": "plain",
+            "cols": 1,
+            "text": "Composez vos recettes",
+            "title": "GEA Cuisine",
+            "kicker": "Organisez vos recettes",
+            "image": "https://assets.afcdn.com/recipe/20250122/157594_w300h300c1cx3120cy2080cxt0cyt0cxb6240cyb4160.webp"
+          },
+          {
+            "id": "block_138173c3010e408988b7",
+            "kind": "heading",
+            "style": "plain",
+            "cols": 1,
+            "text": "",
+            "title": "Vos recettes :",
+            "kicker": ""
+          }
+        ],
+        "order": [
+          "block:block_3a72e22d3e5f47db91e0",
+          "block:block_138173c3010e408988b7"
+        ]
+      }
+    }
+  ],
+  "actions": [],
+  "homeScreenId": "screen_938d43b3f1ff49839872",
+  "navigation": {
+    "items": [
+      {
+        "screenId": "screen_ba070bb249a74509944b",
+        "position": "main",
+        "label": "CATEGORIE",
+        "icon": ""
+      },
+      {
+        "screenId": "screen_2eee4d0230164def8722",
+        "position": "main",
+        "label": "INGREDIENT",
+        "icon": ""
+      },
+      {
+        "screenId": "screen_938d43b3f1ff49839872",
+        "position": "main",
+        "label": "RECETTES",
+        "icon": ""
+      },
+      {
+        "screenId": "screen_2997f028088f45c79782",
+        "position": "secondary",
+        "label": "ACCUEIL",
+        "icon": ""
+      }
+    ],
+    "formats": {
+      "phone": "auto",
+      "tablet": "auto",
+      "desktop": "auto"
+    }
+  }
+}
