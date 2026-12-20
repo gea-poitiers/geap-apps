@@ -1,7 +1,7 @@
 /* GEAP — un cache par portée et par version. */
 'use strict';
-const PREFIX='geap-'+"3e18c6a6"+'-'+(()=>{let h=0;for(const c of self.registration.scope)h=(Math.imul(31,h)+c.charCodeAt(0))|0;return(h>>>0).toString(16);})()+'-';
-const CACHE=PREFIX+"v_f6225015ef9e488b82d4";
+const PREFIX='geap-'+"fb8a6f4f"+'-'+(()=>{let h=0;for(const c of self.registration.scope)h=(Math.imul(31,h)+c.charCodeAt(0))|0;return(h>>>0).toString(16);})()+'-';
+const CACHE=PREFIX+"v_dae7b50f994f481aa368";
 const ASSETS=['./','./index.html','./app.css','./core.js','./runtime.js','./app.js','./manifest.webmanifest','./project.geap.json','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'];
 async function precache(cache){for(let i=0;i<ASSETS.length;i+=20)await cache.addAll(ASSETS.slice(i,i+20));}
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(precache).then(()=>self.skipWaiting())));

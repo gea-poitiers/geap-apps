@@ -804,7 +804,57 @@ function removeRow(p,tid,id){return transact(p,q=>{const t=table(q,tid);if(!t)fa
 function addTable(p,n,keyName,keyType){return transact(p,q=>{const kn=String(keyName||'').trim();if(!kn)fail('Définissez le nom de la clé primaire.');if(!['integer','text'].includes(keyType))fail('La clé primaire doit être de type entier ou texte.');q.tables.push({id:uid('t'),name:n.trim(),fields:[{id:uid('f'),name:kn,type:keyType,primary:true,required:true}],rows:[]});});}
 function addField(p,tid,n,type,refTableId,required=false,options={}){return transact(p,q=>{const t=table(q,tid);if(!t)fail('Table introuvable.');const f={id:uid('f'),name:n.trim(),type,required:!!required,primary:false};if(type==='reference')f.refTableId=refTableId;if(type==='array')f.compute=options.compute||{kind:'makeArray',sources:options.sources||[]};if(type==='computed'){f.compute=options.compute;f.required=false;}for(const k of ['format','choices','choiceSource'])if(options[k]!==undefined)f[k]=options[k];if(Number.isFinite(options.min))f.min=options.min;if(Number.isFinite(options.max))f.max=options.max;t.fields.push(f);if(required)for(const s of q.screens.filter(s=>s.type==='form'&&s.tableId===tid))s.fields.push(f.id);for(const r of t.rows)r[f.id]=api.initialValue?api.initialValue(f):type==='boolean'?false:type==='text'||type==='image'?'':null;if(type==='reference')q.relations.push({id:uid('rel'),name:t.name+' → '+table(q,refTableId)?.name,childTableId:tid,childFieldId:f.id,parentTableId:refTableId});});}
 function deleteField(p,tid,fid){return transact(p,q=>{const t=table(q,tid),f=field(t,fid);if(!f||f.primary)fail('La clé primaire ne peut pas être supprimée.');if(api.dependencies&&q.tables.some(qt=>qt.fields.some(qf=>computed(qf)&&qf.id!==fid&&api.dependencies(q,qt,qf).some(([ti,fi])=>ti===tid&&fi===fid))))fail('Cet attribut est utilisé par un calcul. Retirez ce calcul avant suppression.');if(q.screens.some(s=>s.fields.includes(fid)||s.itemExternalFieldId===fid||s.sort?.fieldId===fid||s.filters.some(x=>x.fieldId===fid)||s.components.some(c=>c.fieldId===fid||c.textFieldId===fid||c.type==='bar-chart'&&c.tableId===tid&&[c.axisFieldId,c.valueFieldId].includes(fid))||(s.design?.composition||[]).some(b=>['kickerFieldId','titleFieldId','textFieldId','imageField'].some(k=>b[k]===fid)))||q.actions.some(a=>a.fieldId===fid))fail('Cet attribut est utilisé dans un écran ou une action. Retirez ces usages avant de le supprimer.');const rel=q.relations.find(r=>r.childFieldId===fid);if(rel&&q.screens.some(s=>s.itemRelationId===rel.id||s.components.some(c=>c.relationId===rel.id)))fail('Cette relation est utilisée par une navigation ou un composant lié.');t.fields=t.fields.filter(x=>x.id!==fid);t.rows.forEach(r=>delete r[fid]);q.relations=q.relations.filter(r=>r.childFieldId!==fid);});}
-function removeTable(p,tid){return transact(p,q=>{if(q.relations.some(r=>r.kind==='match'&&(r.sourceTableId===tid||r.targetTableId===tid)))fail('Cette table participe à une correspondance calculée. Supprimez d’abord cette relation.');if(q.relations.some(r=>r.parentTableId===tid&&r.childTableId!==tid))fail('Cette table est référencée. Supprimez d’abord les clés étrangères concernées.');if(q.screens.some(s=>s.tableId===tid||s.components.some(c=>c.tableId===tid)))fail('Cette table est utilisée dans des écrans. Supprimez ou modifiez ces écrans d’abord.');q.tables=q.tables.filter(t=>t.id!==tid);q.relations=q.relations.filter(r=>r.childTableId!==tid);});}
+// Dépendances d'une table conservées hors de celle-ci. Les relations de
+// clés étrangères appartenant à la table sont supprimées avec elle, sauf si
+// une autre configuration les utilise.
+function tableDeletionDependencies(p,tid){
+ const t=table(p,tid);if(!t)fail('Table introuvable.');
+ const fieldIds=new Set(t.fields.map(f=>f.id));
+ const ownedRelations=new Set(p.relations.filter(r=>r.kind!=='match'&&r.childTableId===tid).map(r=>r.id));
+ const literalKeys=new Set(['name','description','text','message','url','src','value']);
+ // Les valeurs fixes d'une action sont des données. Seules les clés du
+ // dictionnaire désignent les attributs à modifier.
+ function uses(node){
+  if(!node||typeof node!=='object')return false;
+  if(Array.isArray(node))return node.some(uses);
+  for(const [k,v] of Object.entries(node)){
+   if((/tableid$/i.test(k)&&v===tid)||(/relationid$/i.test(k)&&ownedRelations.has(v))||(/fieldid$/i.test(k)&&fieldIds.has(v)))return true;
+   if(k==='fields'&&Array.isArray(v)&&v.some(id=>fieldIds.has(id)))return true;
+   if(['values','sources','bindings'].includes(k)&&v&&typeof v==='object'){
+    if(Object.keys(v).some(id=>fieldIds.has(id)))return true;
+    if(k==='sources'&&Object.values(v).some(id=>fieldIds.has(id)))return true;
+    if(k==='values')continue;
+   }
+   if(!literalKeys.has(k)&&uses(v))return true;
+  }
+  return false;
+ }
+ const reasons=[];
+ for(const other of p.tables){
+  if(other.id===tid)continue;
+  for(const f of other.fields){
+   if(f.type==='reference'&&f.refTableId===tid){reasons.push('Clé étrangère · '+other.name+' / '+f.name);continue;}
+   if(f.choiceSource?.tableId===tid){reasons.push('Source de choix · '+other.name+' / '+f.name);continue;}
+   let used=uses(f);
+   if(f.compute?.kind==='formula'&&api.Formula){
+    const info=api.Formula.inspect(p,other,f);
+    used=used||info.deps.some(([id])=>id===tid)||info.relations.some(id=>ownedRelations.has(id))||uses(info.ast);
+   }
+   if(used)reasons.push('Attribut ou calcul · '+other.name+' / '+f.name);
+  }
+ }
+ for(const r of p.relations)if(r.kind==='match'&&(r.sourceTableId===tid||r.targetTableId===tid))reasons.push('Correspondance · '+r.name);
+ for(const sc of p.screens)if(uses(sc))reasons.push('Écran · '+sc.name);
+ for(const a of p.actions)if(uses(a))reasons.push('Action · '+a.name);
+ for(const f of p.globalFilters||[])if(uses(f))reasons.push('Filtre commun · '+(f.name||(p.preferences||[]).find(d=>d.id===f.preferenceId)?.name||f.id));
+ return [...new Set(reasons)];
+}
+function removeTable(p,tid){return transact(p,q=>{
+ const reasons=tableDeletionDependencies(q,tid);
+ if(reasons.length)fail('Cette table est encore utilisée. Retirez les usages suivants avant de la supprimer :\n'+reasons.join('\n'));
+ q.tables=q.tables.filter(t=>t.id!==tid);
+ q.relations=q.relations.filter(r=>!(r.kind!=='match'&&r.childTableId===tid));
+ });}
 function match(p,t,r,f){const v=r[f.fieldId];let attr=field(t,f.fieldId),w=f.value;if(attr?.type==='computed')attr=api.resolvedField(p,t,attr);try{if(f.op!=='contains'&&f.op!=='empty')w=valueFor(p,t,attr,w);}catch{return false;}switch(f.op){case 'eq':return key(v)===key(w);case 'ne':return key(v)!==key(w);case 'contains':return String(v??'').toLocaleLowerCase('fr').includes(String(w??'').toLocaleLowerCase('fr'));case 'gt':return v>w;case 'gte':return v>=w;case 'lt':return v<w;case 'lte':return v<=w;case 'empty':return empty(v);default:return true;}}
 function records(p,s,context,extraFilters=[]){const t=table(p,s.tableId);if(!t)return [];let rs=t.rows.slice();
  if(context?.relationId){const rel=p.relations.find(r=>r.id===context.relationId);if(!rel)return [];if(rel.kind==='match'){const st=table(p,rel.sourceTableId),source=st?.rows.find(r=>key(r[pk(st)?.id])===key(context.parentKey));rs=relationRows(p,rel,rel.sourceTableId,source);}else if(rel.childTableId===t.id)rs=rs.filter(r=>key(r[rel.childFieldId])===key(context.parentKey));}
@@ -819,8 +869,111 @@ function parseCSV(text){
 }
 function importCSV(p,tid,text){const data=parseCSV(text),t=table(p,tid),header=data.shift().map(s=>s.trim());if(new Set(header).size!==header.length)fail('CSV : en-têtes dupliqués.');const fs=header.map(h=>t.fields.find(f=>f.name===h||f.id===h));if(fs.some(f=>!f))fail('CSV : utilisez les noms exacts des attributs. Téléchargez un CSV comme modèle.');if(!fs.some(f=>f.primary))fail('Le CSV doit contenir la clé primaire.');return transact(p,q=>{const qt=table(q,tid);for(const cells of data){const vals=Object.fromEntries(fs.map((f,i)=>[f.id,cells[i]]));const row=Object.fromEntries(qt.fields.map(f=>[f.id,valueFor(q,qt,f,vals[f.id])]));qt.rows.push(row);}});}
 function exportCSV(p,tid){const t=table(p,tid),cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const fields=api.dataFields(t);return '\uFEFF'+[fields.map(f=>cell(f.name)).join(';'),...t.rows.map(r=>fields.map(f=>cell(typeof r[f.id]==='boolean'?r[f.id]?'Oui':'Non':r[f.id]&&typeof r[f.id]==='object'?JSON.stringify(r[f.id]):r[f.id])).join(';'))].join('\r\n');}
+// Tables échangeables par nom, sans identifiants internes ni colonnes calculées.
+const tableJSONName=s=>String(s??'').trim().toLocaleLowerCase('fr');
+function exportTableJSON(p,tid){
+ const t=table(p,tid);if(!t)fail('Table introuvable.');
+ const fs=t.fields.filter(f=>!computed(f)),keyField=pk(t);
+ const fields=fs.map(f=>{
+  // Une clé étrangère est exportée avec le type de la clé primaire
+  // correspondante, sans lien vers une autre table.
+  const type=f.type==='reference'?pk(table(p,f.refTableId)).type:f.type;
+  const out={name:f.name,type};
+  if(f.required&&!f.primary)out.required=true;
+  for(const k of ['min','max','format','choices'])if(f[k]!==undefined)out[k]=clone(f[k]);
+  return out;
+ });
+ const doc={name:t.name,primaryKey:keyField.name,fields,rows:t.rows.map(r=>Object.fromEntries(fs.map(f=>[f.name,clone(r[f.id]??null)])))};
+ const labelField=fs.find(f=>f.id===t.labelFieldId);
+ if(labelField)doc.labelField=labelField.name;
+ if(t.labelPrefix)doc.labelPrefix=t.labelPrefix;
+ return doc;
+}
+function importTableJSON(p,doc){
+ const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+ if(!obj(doc)||typeof doc.name!=='string'||!doc.name.trim())fail('Indiquez le nom de la table dans « name ».');
+ const name=doc.name.trim(),same=(a,b)=>tableJSONName(a)===tableJSONName(b);
+ if(p.tables.some(t=>same(t.name,name)))fail('Une table nommée « '+name+' » existe déjà. Choisissez un autre nom.');
+ if(typeof doc.primaryKey!=='string'||!doc.primaryKey.trim())fail('Indiquez le nom de la clé primaire dans « primaryKey ».');
+ const rows=doc.rows??[];if(!Array.isArray(rows)||rows.some(r=>!obj(r)))fail('« rows » doit être une liste d’objets.');
+ // Sans description des champs, les types JSON simples sont déduits des lignes.
+ function infer(n){
+  const vs=rows.flatMap(r=>Object.entries(r).filter(([k,v])=>same(k,n)&&v!==null&&v!==undefined).map(([,v])=>v));
+  if(!vs.length)return 'text';
+  if(vs.every(v=>typeof v==='string'))return 'text';
+  if(vs.every(v=>typeof v==='boolean'))return 'boolean';
+  if(vs.every(v=>typeof v==='number'&&Number.isFinite(v)))return vs.every(Number.isSafeInteger)?'integer':'decimal';
+  if(vs.every(v=>Array.isArray(v)&&v.every(x=>typeof x==='string')))return 'multiselect';
+  fail('Type ambigu pour « '+n+' ». Décrivez son type dans « fields ».');
+ }
+ let specs=doc.fields;
+ if(specs===undefined){
+  const names=[];for(const r of rows)for(const k of Object.keys(r))if(!names.some(n=>same(n,k)))names.push(k);
+  specs=names;
+ }
+ if(!Array.isArray(specs)||!specs.length)fail('Ajoutez « fields » ou des lignes permettant de déduire les attributs.');
+ specs=specs.map(s=>typeof s==='string'?{name:s}:s);
+ const allNames=new Set();
+ for(const spec of specs)if(obj(spec)&&typeof spec.name==='string'){
+  const n=tableJSONName(spec.name);if(allNames.has(n))fail('Attribut en double : '+spec.name);allNames.add(n);
+ }
+ // Les anciennes exportations peuvent décrire des colonnes calculées.
+ // Leurs valeurs et leurs définitions ne font pas partie de la table importée.
+ const ignored=new Set();
+ specs=specs.filter(s=>{
+  if(obj(s)&&(['array','computed'].includes(s.type)||s.compute!==undefined||s.resultType!==undefined)){
+   if(typeof s.name==='string')ignored.add(tableJSONName(s.name));
+   return false;
+  }
+  return true;
+ });
+ const seen=new Set(),allowed=TYPES.filter(x=>!['array','computed','reference'].includes(x));
+ const defs=specs.map(s=>{
+  if(!obj(s)||typeof s.name!=='string'||!s.name.trim())fail('Chaque attribut doit avoir un nom.');
+  const n=s.name.trim(),k=tableJSONName(n);if(seen.has(k))fail('Attribut en double : '+n);seen.add(k);
+  if(s.required!==undefined&&typeof s.required!=='boolean')fail('« required » doit être un booléen pour « '+n+' ».');
+  // Une ancienne référence devient un attribut simple, même si sa table
+  // cible n'existe pas encore. Le type est déduit de ses valeurs.
+  let type=s.type;
+  if(type==='reference'||(!type&&s.references!==undefined)){
+   type=infer(n);
+   if(!['text','integer'].includes(type))fail('Les valeurs de « '+n+' » doivent être du texte ou des entiers.');
+  }else if(!type)type=infer(n);
+  if(!allowed.includes(type))fail('Type non importable pour « '+n+' » : '+String(type)+'.');
+  return {...s,name:n,type};
+ });
+ const primary=defs.find(f=>same(f.name,doc.primaryKey));if(!primary||!['text','integer'].includes(primary.type))fail('La clé primaire doit désigner un attribut de type text ou integer.');
+ return transact(p,q=>{
+  const t={id:uid('t'),name,fields:[],rows:[]};q.tables.push(t);
+  for(const d of defs){
+   const primaryKey=d===primary,f={id:uid('f'),name:d.name,type:d.type,primary:primaryKey,required:primaryKey||d.required===true};
+   for(const k of ['min','max','format','choices'])if(d[k]!==undefined)f[k]=clone(d[k]);
+   t.fields.push(f);
+  }
+  const findField=(t,n)=>typeof n==='string'?t?.fields.find(f=>same(f.name,n)):null;
+  // Aucune relation ni source de choix liée n'est créée à l'import.
+  if(doc.labelField!==undefined&&!ignored.has(tableJSONName(doc.labelField))){const f=findField(t,doc.labelField);if(!f)fail('Attribut de libellé introuvable.');t.labelFieldId=f.id;}
+  if(doc.labelPrefix!==undefined)t.labelPrefix=doc.labelPrefix;
+  for(let i=0;i<rows.length;i++){
+   const values=new Map();
+   for(const [k,v] of Object.entries(rows[i])){
+    if(ignored.has(tableJSONName(k)))continue;
+    const f=findField(t,k);if(!f)fail('Ligne '+(i+1)+' : attribut inconnu « '+k+' ».');
+    if(values.has(f.id))fail('Ligne '+(i+1)+' : attribut répété « '+k+' ».');values.set(f.id,v);
+   }
+   const row={};
+   for(const f of t.fields){
+    const v=values.has(f.id)?values.get(f.id):api.initialValue(f);
+    if(v!==null&&typeof v==='object'&&!['location','multiselect','images','files'].includes(f.type))fail('Ligne '+(i+1)+' : valeur complexe inattendue pour « '+f.name+' ».');
+    try{row[f.id]=valueFor(q,t,f,v);}catch(e){fail('Ligne '+(i+1)+' : '+e.message);}
+   }
+   t.rows.push(row);
+  }
+ });
+}
+
 function blank(n='Mon application'){return {format:'GEAP',version:1,id:uid('project'),name:n,description:'Une application créée avec GEAP.',theme:{primary:'#177b69'},tables:[],relations:[],screens:[],actions:[],navigation:{items:[],formats:{phone:'auto',tablet:'auto',desktop:'auto'}},homeScreenId:''};}
-const api={BAR_CHART_OPTIONS,barChartFields,barChartDefaults,THEMES,FONTS,appearance,contrast,onColor,computed,safeURL,imageSource,relationSource,relationTarget,relationRows,refreshComputed,addMatchRelation,removeMatchRelation,TYPES,SCREEN_TYPES,ACTION_TYPES,COMPONENT_TYPES,OPS,clone,uid,slug,esc,key,empty,safeImage,table,field,pk,screen,cast,valueFor,label,display,validate,assert,normalise,transact,nextKey,writeRow,removeRow,addTable,addField,deleteField,removeTable,match,records,parseCSV,importCSV,exportCSV,blank};
+const api={BAR_CHART_OPTIONS,barChartFields,barChartDefaults,THEMES,FONTS,appearance,contrast,onColor,computed,safeURL,imageSource,relationSource,relationTarget,relationRows,refreshComputed,addMatchRelation,removeMatchRelation,TYPES,SCREEN_TYPES,ACTION_TYPES,COMPONENT_TYPES,OPS,clone,uid,slug,esc,key,empty,safeImage,table,field,pk,screen,cast,valueFor,label,display,validate,assert,normalise,transact,nextKey,writeRow,removeRow,addTable,addField,deleteField,tableDeletionDependencies,removeTable,exportTableJSON,importTableJSON,match,records,parseCSV,importCSV,exportCSV,blank};
 const advancedFactory=global.GEAPAdvancedCore;if(advancedFactory)Object.assign(api,advancedFactory(api));
 const formulaFactory=global.GEAPFormulaCore;if(formulaFactory)api.Formula=formulaFactory(api);
 const workflowFactory=global.GEAPWorkflowCore;if(workflowFactory)Object.assign(api,workflowFactory(api));
